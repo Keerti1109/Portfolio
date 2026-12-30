@@ -1,0 +1,51 @@
+{
+  "name": "kirtiportfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "assets": "node scripts/model.mjs && node scripts/art.mjs && node scripts/sound.mjs",
+    "analyze": "node scripts/analyze-reference.mjs && node scripts/analyze-sections.mjs",
+    "compare": "node scripts/visual-comparison.mjs",
+    "demos": "node scripts/demos.mjs",
+    "review": "node scripts/inspect.mjs && node scripts/review.mjs",
+    "format": "prettier --write src scripts/*.mjs tests index.html vite.config.ts playwright.config.ts tsconfig.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "description": "Kirti’s interactive 3D portfolio arcade",
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "^1.66.1",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/space-mono": "^6.0.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/rapier": "^2.2.0",
+    "gsap": "^3.15.1",
+    "howler": "^2.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.180.0",
+    "zustand": "^5.1.1"
+  }
+}

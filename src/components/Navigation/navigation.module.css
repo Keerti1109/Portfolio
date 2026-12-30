@@ -1,0 +1,568 @@
+.hud {
+  animation: arrive 0.26s ease-out;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  font-size: var(--small);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+.hud button {
+  pointer-events: auto;
+}
+.rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rail);
+  background: var(--lime);
+  font-size: 9.5px;
+}
+.rail span {
+  position: absolute;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  word-spacing: 30px;
+}
+.rail span:first-child {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+.rail span:last-child {
+  bottom: 9%;
+  word-spacing: 0.34em;
+}
+.station {
+  position: absolute;
+  top: var(--pad);
+  left: calc(var(--rail) + var(--pad));
+  display: flex;
+  gap: 10px;
+}
+.station nav {
+  width: var(--nav);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.station button,
+.black,
+.instructions > * {
+  height: var(--bar);
+  padding: 0 5px;
+  line-height: var(--bar);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--lime);
+  text-align: left;
+}
+.station nav button {
+  position: relative;
+  isolation: isolate;
+}
+.station nav button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: black;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.station nav button.black::after {
+  background: var(--lime);
+}
+@media (hover: hover) {
+  .station nav button:hover::after {
+    transform: scaleX(1);
+  }
+  .station nav button:hover {
+    color: var(--lime);
+  }
+  .station nav .black:hover {
+    color: black;
+  }
+}
+.station .black,
+.black {
+  background: black;
+  color: var(--lime);
+}
+.station :global(.audio) {
+  display: grid;
+  grid-template-columns: var(--bar) calc(var(--nav) / 2);
+  gap: 1px 10px;
+  grid-template-rows: repeat(2, var(--bar));
+}
+.station :global(.audio) > div {
+  background: white;
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: row-reverse;
+  transform: rotate(180deg);
+  justify-content: space-between;
+  align-items: center;
+  grid-row: span 2;
+  height: 99px;
+  font-size: 13.5px;
+  padding: 5px 0;
+  line-height: 1;
+}
+.station :global(.audio) span {
+  display: flex;
+  align-items: center;
+  width: 15px;
+  writing-mode: horizontal-tb;
+  height: 15px;
+}
+.station :global(.audio:not(.on)) span {
+  background: linear-gradient(black, black) center / 14px 1px no-repeat;
+}
+.station :global(.audio:not(.on)) i {
+  visibility: hidden;
+}
+.station :global(.audio) i {
+  background: black;
+  flex: 1;
+  transform: scaleY(0.12);
+}
+.station :global(.audio.on) i {
+  animation: wave 0.63s infinite alternate;
+}
+@keyframes wave {
+  0% {
+    transform: scaleY(0.45);
+  }
+  100% {
+    transform: scaleY(1.6);
+  }
+}
+.station :global(.audio) button {
+  background: #fff;
+}
+.station :global(.audio) button[aria-pressed='true'] {
+  background: var(--lime);
+}
+.station :global(.audio) button:hover {
+  background: #111;
+  color: white;
+}
+.ticket {
+  background: #fff;
+  position: relative;
+  height: 169px;
+  padding: 13px 5px 0;
+}
+.ticket > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 1.12em;
+}
+.ticket strong {
+  font-size: 37px;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+}
+.ticket small {
+  font-size: 0.93em;
+  letter-spacing: -0.04em;
+}
+.code {
+  position: absolute;
+  right: 0.4em;
+  top: 25%;
+  height: 30%;
+  width: 34%;
+  background: repeating-linear-gradient(
+    black 0 1px,
+    white 1px 2px,
+    black 2px 4px,
+    white 4px 6px,
+    black 6px 6.6px,
+    white 6.6px 8px,
+    black 8px 9px,
+    white 9px 11px
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 91%, 27% 91%, 27% 13%, 0 13%);
+}
+.ticket span {
+  position: absolute;
+  right: 4px;
+  bottom: 16px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 9.5px;
+}
+.ticket i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: solid black;
+  border-width: 2px 0 0 2px;
+}
+.ticket i:nth-of-type(1) {
+  left: 5px;
+  top: 5px;
+}
+.ticket i:nth-of-type(2) {
+  right: 5px;
+  top: 5px;
+  transform: rotate(90deg);
+}
+.ticket i:nth-of-type(3) {
+  left: 5px;
+  bottom: 5px;
+  transform: rotate(-90deg);
+}
+.ticket i:nth-of-type(4) {
+  right: 5px;
+  bottom: 5px;
+  transform: rotate(180deg);
+}
+.right {
+  position: absolute;
+  right: var(--pad);
+  top: var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.right h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  font-size: 115px;
+  font-stretch: 70%;
+  color: #fff;
+  opacity: 0.54;
+  line-height: 0.77;
+  letter-spacing: -0.064em;
+  font-weight: 650;
+  margin: 0 0 9px;
+  transform: skewX(-10deg);
+  padding-right: 0.056em;
+}
+.right h1 svg {
+  height: 0.775em;
+  transform: skewX(10deg);
+}
+.instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.instructions > * {
+  background: #ffffffce;
+  min-width: 112px;
+}
+.instructions b {
+  min-width: 54px;
+  font-weight: inherit;
+  justify-content: flex-end;
+  margin-bottom: 9px;
+}
+.touch,
+.grab {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .touch {
+    display: flex;
+  }
+  .mouse {
+    display: none;
+  }
+  .hud[data-aiming='true'] .grab {
+    display: block;
+    position: absolute;
+    bottom: max(env(safe-area-inset-bottom), 14px);
+    right: 12px;
+    padding: 0 1.4em;
+    height: 46px;
+    background: black;
+    color: var(--lime);
+    font-size: 15px;
+  }
+}
+@media (max-width: 900px) {
+  .right h1 {
+    font-size: min(19.5vw, 76px);
+    opacity: 0.48;
+  }
+  .right {
+    z-index: -1;
+  }
+}
+@media (max-width: 359px) {
+  .station,
+  .station :global(.audio) {
+    column-gap: 4px;
+  }
+  .right h1 {
+    font-size: 15vw;
+  }
+  .instructions > * {
+    min-width: 92px;
+  }
+  .instructions b {
+    min-width: 42px;
+  }
+}
+@media (max-height: 600px) {
+  .hud[data-aiming='true'] .station nav > div,
+  .hud[data-grabbing='true'] .station nav > div,
+  .rail span:last-child {
+    display: none;
+  }
+  .rail span:first-child {
+    word-spacing: 1em;
+  }
+}
+@media (max-height: 340px) {
+  .station nav > div,
+  .rail span:last-child {
+    display: none;
+  }
+  .right h1 {
+    font-size: 48px;
+  }
+  .rail span:first-child {
+    word-spacing: 1em;
+  }
+}
+.ticket,
+.ticket + div {
+  transform-origin: top left;
+  transition: opacity 0.18s;
+}
+.hud[data-seat='true'] :is(.ticket, .ticket + div),
+:global(.stage.lifted) .right {
+  opacity: 0;
+}
+.right {
+  transition: opacity 0.15s;
+}
+.hud[data-grabbing='true'] .ticket {
+  animation: ticketLift 0.9s ease-in-out;
+}
+.hud[data-grabbing='true'] .ticket + div {
+  animation: ticketEdge 0.9s ease-in-out;
+}
+@keyframes ticketLift {
+  45% {
+    transform: perspective(340px) rotateX(-12deg) skewY(-3deg);
+    box-shadow: 7px 10px 16px #0004;
+  }
+}
+@keyframes ticketEdge {
+  45% {
+    transform: translateY(15px) skewY(-3deg) scaleX(1.11);
+  }
+}
+.bubble {
+  position: absolute;
+  left: 14%;
+  top: 48%;
+  background: #000;
+  color: var(--lime);
+  font-size: clamp(14px, 1.42vw, 21px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  padding: 1em;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  box-shadow:
+    5px 0 black,
+    -5px 0 black,
+    0 5px black,
+    0 -5px black;
+  pointer-events: auto;
+  animation: pop 0.24s steps(4);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-8px, 8px);
+  }
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -13px;
+  bottom: -13px;
+  width: 8px;
+  height: 8px;
+  background: black;
+  box-shadow: -12px 12px black;
+}
+.bubble a {
+  font-size: 1.3em;
+  font-weight: 700;
+  text-transform: none;
+  background: var(--lime);
+  color: black;
+  padding: 0.25em;
+}
+.bubble button {
+  text-align: left;
+}
+.bubble button:hover {
+  color: white;
+}
+@media (max-aspect-ratio: 1/1) {
+  .bubble {
+    left: max(25%, 144px);
+    top: 52%;
+  }
+}
+@media (max-height: 500px) {
+  .bubble {
+    top: 35%;
+    left: 23%;
+  }
+}
+@media (max-width: 359px) {
+  .bubble {
+    left: 39%;
+    font-size: 12px;
+  }
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .ticket,
+  .ticket + div,
+  .instructions {
+    transition: opacity 0.2s;
+  }
+  .hud[data-carrying='true'] :is(.ticket, .ticket + div, .instructions) {
+    opacity: 0;
+  }
+  .hud[data-aiming='true'] .instructions {
+    opacity: 0.9;
+  }
+  :global(.cabinet[data-under-label]) + .hud[data-aiming='true'] .instructions {
+    opacity: 0;
+  }
+  .station nav button::before {
+    content: '';
+    position: absolute;
+    inset: 0 -5px;
+  }
+  .bubble a,
+  .bubble button {
+    min-height: 44px;
+    display: grid;
+    align-items: center;
+  }
+  .bubble a {
+    min-width: 40px;
+    text-align: center;
+  }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 17/10) {
+  /* Keep the top of the ticket and let the seated model show through below. */
+  .ticket {
+    background: transparent;
+    padding: 0;
+  }
+  .ticket > div:first-child {
+    background: #fff;
+    padding: 6px 5px;
+  }
+  .ticket strong {
+    font-size: 29px;
+  }
+  .ticket .code {
+    top: 22px;
+    height: 14px;
+  }
+  .ticket span,
+  .ticket i {
+    display: none;
+  }
+  .ticket + div {
+    position: absolute;
+    top: 165px;
+    width: var(--nav);
+  }
+  .hud[data-carrying='true'] .station nav > div {
+    visibility: hidden;
+  }
+}
+.station button[data-picked='true'] {
+  animation: pick 0.42s steps(4);
+}
+[data-shaking='true'] {
+  animation: rattle 0.26s ease-in-out;
+}
+.ticket strong[data-increment='true'] {
+  animation: count 0.28s steps(5);
+}
+.hud[data-complete='true'] .ticket {
+  animation: bonus 1.35s steps(6);
+}
+.hud[data-complete='true'] .ticket + div {
+  font-size: 11px;
+}
+.hud[data-complete='true'] .code {
+  background-color: var(--lime);
+}
+@keyframes pick {
+  25%,
+  70% {
+    background: black;
+    color: var(--lime);
+  }
+  50% {
+    background: white;
+    color: black;
+  }
+}
+@keyframes rattle {
+  25% {
+    transform: translateX(3px) rotate(3deg);
+  }
+  60% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+}
+@keyframes count {
+  from {
+    opacity: 0.3;
+    transform: translateY(7px);
+  }
+  75% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes bonus {
+  15%,
+  48% {
+    background: var(--lime);
+    box-shadow: 4px 4px black;
+  }
+  30%,
+  66% {
+    background: white;
+    box-shadow: 0 0 black;
+  }
+}

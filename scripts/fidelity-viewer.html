@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirti • Visual fidelity audit</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 system-ui,sans-serif;background:#f7f7f4;color:#181918;margin:0}
+main{max-width:1800px;margin:auto;padding:clamp(16px,3vw,48px)}
+h1{font-size:clamp(26px,3.7vw,60px);letter-spacing:-.062em;line-height:1.05;margin:0}
+h2{font-size:24px;letter-spacing:-.04em;margin:2em 0 .4em}
+a{color:inherit;text-underline-offset:3px}
+nav,header,.fields,footer{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #ccc;padding-bottom:22px}
+nav{margin:24px 0 16px;justify-content:space-between}
+label{display:grid;gap:4px;font-size:12px;color:#494a48}
+select{border-radius:3px;padding:9px 24px 9px 10px;font:600 15px system-ui;background:white;border:1px solid #a6a8a2}
+#ratio{padding:10px 16px;background:#d8f38d;font-weight:600;border-radius:3px}
+figure{margin:0;display:grid;justify-items:center;background:#e4e4df;border:1px solid #cfd0c9}
+img{display:block;max-width:100%;max-height:75vh;object-fit:contain}
+figcaption{display:flex;width:100%;background:#161616;color:white;padding:.65em 1em}
+figcaption span{flex:1;text-align:center}
+#preview{display:block}
+footer{margin-top:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+th,td{padding:11px 13px;border-bottom:1px solid #c4c6bf} th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#eef5de}
+p{max-width:95ch;color:#52544e}button{cursor:pointer;border:none;background:none;font:inherit;text-decoration:underline;text-underline-offset:3px}button:hover{color:#3b6625}
+</style></head>
+<body><main>
+<header><h1>Kirti’s portfolio<br>Visual fidelity audit</h1><div>Chromium · DPR 1 · CSS pixels<br><a href="README.md">Findings</a> &nbsp; <a href="metrics.json">Raw measurements</a></div></header>
+<nav><div class="fields">
+<label>Viewport<select id="size"></select></label>
+<label>Capture<select id="state"></select></label>
+<label>View<select id="mode"></select></label>
+</div><div id="ratio" aria-live="polite"></div></nav>
+<figure><figcaption id="legend"></figcaption><a id="preview" target="_blank"><img id="photo" alt=""></a></figure>
+<footer id="sources"></footer>
+<p id="context"></p>
+<h2>Home screen measurements</h2>
+<div style="overflow:auto"><table>
+<thead><tr><th>Viewport</th><th>Before</th><th>After</th><th>Controls before</th><th>Controls after</th><th>Glass error before</th><th>Glass error after</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p>Percentages count differing pixels against the live reference at a Pixelmatch threshold of 0.12. Red marks differences and yellow marks antialiased edges excluded from the count. Glass error is the mean absolute RGB difference on a 0–255 scale in a strip across the middle. Original art, moving parts, and copy are included in these measurements.</p>
+<p><a href="https://www.madebymargarita.com/">Reference website</a> · The captures are for local review only. Click a screenshot for full size.</p>
+</main>
+<script>
+const captures=/*CAPTURES*/{}
+const get=id=>document.getElementById(id)
+const size=get('size'), state=get('state'), mode=get('mode')
+const labels={home:'Home',ready:'Ready to enter',loading:'Loading',case:'Open case',scroll:'Case scroll',aim:'Aim',lift:'Lift sample',hover:'Menu hover',grab:'Grab sample',return:'Return sample',reveal:'Reveal sample',project:'Late grab sample',reset:'After Escape',about:'About',contact:'Contact',shake:'Shake'}
+function menu(node,items){
+ const chosen=node.value
+ node.replaceChildren(...Object.entries(items).map(([key,value])=>new Option(value,key)))
+ if(chosen in items) node.value=chosen
+}
+function refresh(){
+ const item=captures[size.value][state.value], {before:b,after:a}=item
+ const opts={pair:'Side by side',diff:'After difference',source:'After',reference:'Reference'}
+ if(b)Object.assign(opts,{before:'Before',old:'Before difference'})
+ if(a.controls)opts.controls='Control crops'
+ menu(mode,opts)
+ const img={...a,before:b?.source,old:b?.diff,reference:item.reference}[mode.value]
+ get('legend').innerHTML=['pair','controls'].includes(mode.value)?'<span>Reference</span><span>Kirti · After</span>':'<span>'+opts[mode.value]+'</span>'
+ get('photo').src=img
+ get('photo').alt=labels[state.value]+' · '+opts[mode.value]+' · '+size.value
+ get('preview').href=img
+ get('ratio').textContent=(b?b.pct.toFixed(2)+'% → ':'')+a.pct.toFixed(2)+'% different'
+ const links={'Reference PNG':item.reference,'Before PNG':b?.source,'After PNG':a.source,'Pair PNG':a.pair,'Difference PNG':a.diff,'Local geometry':'after/'+size.value+'.json','Reference geometry':'reference/'+size.value+'.json'}
+ get('sources').replaceChildren(...Object.entries(links).filter(([,href])=>href).map(([name,href])=>{let link=document.createElement('a');link.href=href;link.textContent=name;return link}))
+ get('context').textContent=['grab','lift','return','reveal','project','reset','shake'].includes(state.value)?'The scripted input is the same. Capture latency, physics and frame rate can place the two machines in different phases. Use Open case to compare the presentation itself.':state.value==='loading'?'Progress depends on network and asset timing. Ready to enter compares both loaders after progress reaches 100%.':state.value==='home'?'Home uses settled captures where available. The control crops include glass and, at some widths, parts of the cable.':'The two portfolios keep their own text, artwork and available actions.'
+}
+function choose(){
+ menu(state,Object.fromEntries(Object.keys(captures[size.value]).map(k=>[k,labels[k]])))
+ refresh()
+}
+menu(size,Object.fromEntries(Object.keys(captures).map(k=>[k,k.replace('x',' × ')])))
+size.onchange=choose;state.onchange=refresh;mode.onchange=refresh
+for(const [k,{home:{before:b,after:a}}] of Object.entries(captures)){
+ const r=get('rows').insertRow()
+ const btn=document.createElement('button')
+ btn.textContent=k.replace('x',' × ')
+ btn.onclick=()=>{size.value=k;state.value='home';mode.value='pair';choose();window.scrollTo(0,0)}
+ r.insertCell().appendChild(btn)
+ for(const val of [b.pct,a.pct,b.hud,a.hud])r.insertCell().textContent=val.toFixed(2)+'%'
+ for(const val of [b.glassMAE,a.glassMAE])r.insertCell().textContent=val.toFixed(2)
+}
+choose()
+</script>
+</body></html>

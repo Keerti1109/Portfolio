@@ -1,0 +1,26 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/Archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62.5% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: SpaceMono;
+  src: url('/fonts/SpaceMono.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --lime: #d8f38d;
+  --pad: 5px;
+  --rail: 20px;
+  --nav: 107px;
+  --bar: 24px;
+  --small: 12.5px;
+}
+@media (max-width: 359px) {
+  :root {
+    --nav: 94px;
+    --small: 11px;
+  }
+}

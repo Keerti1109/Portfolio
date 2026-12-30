@@ -1,0 +1,30 @@
+import { launch } from './browser.mjs'
+import { mkdir } from 'node:fs/promises'
+const b = await launch()
+await mkdir('comparison', { recursive: true })
+try {
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } })
+  p.on('console', (m) => console.log(m.type(), m.text().slice(0, 500)))
+  p.on('pageerror', (e) => console.log(e))
+  await p.goto(process.env.BASE_URL || 'http://127.0.0.1:5186/')
+  const shot = (label) => p.screenshot({ path: 'comparison/' + label + '.png' })
+  await p.waitForTimeout(850)
+  await shot('loader')
+  await p.getByTestId('enter').click()
+  await p.waitForSelector('[data-ready=true]', { timeout: 28000 })
+  await p.waitForTimeout(900)
+  await shot('preview')
+  console.log((await p.locator('body').innerText()).slice(0, 500))
+  await p.mouse.click(442, 676)
+  await p.waitForTimeout(2250)
+  await shot('lift')
+  await p.waitForTimeout(3000)
+  await shot('detail')
+  await p.keyboard.press('Escape')
+  await p.waitForTimeout(750)
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.waitForTimeout(1200)
+  await shot('phone')
+} finally {
+  await b.close()
+}

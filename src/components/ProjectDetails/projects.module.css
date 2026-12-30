@@ -1,0 +1,662 @@
+.dialog {
+  background: #fafaf6;
+  width: min(960px, 92vw);
+  padding: clamp(14px, 2.3vw, 36px);
+  max-height: 90dvh;
+}
+.dialog header,
+.showcase nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dialog header {
+  margin-bottom: 20px;
+}
+.dialog header h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 58px);
+  letter-spacing: -0.065em;
+  font-weight: 530;
+}
+.dialog header button,
+.showcase nav button {
+  background: black;
+  color: var(--lime);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  padding: 12px 16px;
+}
+.dialog header button:hover,
+.showcase nav button:hover {
+  background: var(--lime);
+  color: #000;
+}
+.index {
+  border-top: 1px solid;
+  display: grid;
+}
+.index button {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.48em 0.15em;
+  border-bottom: 1px solid;
+  text-transform: none;
+  letter-spacing: -0.045em;
+  font-size: clamp(20px, 3.8vh, 40px);
+  text-align: left;
+}
+.index small,
+.index em,
+.info small {
+  font:
+    400 13px SpaceMono,
+    monospace;
+  letter-spacing: 0;
+}
+.index i {
+  width: 0.7em;
+  height: 0.7em;
+  flex: none;
+}
+.index em {
+  margin-left: auto;
+  text-transform: uppercase;
+}
+.index button:hover {
+  color: var(--lime);
+  background: #111;
+}
+
+.dialog button span {
+  font-weight: 650;
+}
+.dialog header button span {
+  display: none;
+}
+.dialog h2:focus,
+.showcase h2:focus {
+  outline: none;
+}
+.showcase {
+  --edge: calc(var(--rail) + 5px);
+  --control: clamp(34px, 4.4vh, 48px);
+  position: fixed;
+  inset: 0;
+  padding: 0 var(--rail);
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: var(--lime);
+  overflow: hidden;
+}
+.showcase header,
+.showcase nav {
+  position: absolute;
+  left: calc(var(--edge) + env(safe-area-inset-left));
+  right: calc(var(--edge) + env(safe-area-inset-right));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.showcase header {
+  top: calc(5px + env(safe-area-inset-top));
+  align-items: flex-start;
+}
+.showcase nav {
+  bottom: calc(6px + env(safe-area-inset-bottom));
+}
+.showcase header button,
+.showcase nav button,
+.resources button,
+.resources > a,
+.viewControls button {
+  pointer-events: auto;
+  background: #111;
+  color: var(--lime);
+  height: var(--control);
+  padding: 0 14px;
+  font-weight: 510;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: -0.025em;
+}
+.showcase header button:last-child,
+.showcase button:hover,
+.resources > a:hover,
+.viewControls button[aria-pressed='true'] {
+  background: var(--lime);
+  color: #111;
+}
+.showcase header button:last-child span {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  margin: 0 -14px 0 20px;
+  padding: 0 0.6em;
+  background: #111;
+  color: var(--lime);
+}
+.showcase header button:last-child:hover {
+  background: white;
+}
+.leftRail,
+.rightRail {
+  position: absolute;
+  top: 50%;
+  width: var(--rail);
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  font-size: 10px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  word-spacing: 1.4em;
+}
+.leftRail {
+  left: 0;
+}
+.rightRail {
+  right: 0;
+}
+.detail {
+  scroll-padding-block: 78px;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: #f3f1ec;
+}
+.book {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100%;
+  gap: 0;
+}
+.art {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+.art > img,
+.detail > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.art > img {
+  object-fit: contain;
+  max-height: 85vh;
+}
+.portrait {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  padding: calc(var(--control) + 20px) 0 calc(2 * var(--control) + 45px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portrait:active {
+  cursor: grabbing;
+}
+.portrait[data-close='true'] {
+  padding: clamp(0px, 86px - 11dvh, 64px) 0 0;
+}
+.portrait img {
+  object-fit: contain;
+  height: 100%;
+  max-width: 100%;
+}
+.viewControls {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--control) + 25px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1px;
+  white-space: nowrap;
+  align-items: center;
+}
+.viewControls span {
+  padding: 0.72em;
+  font-size: 13px;
+  text-transform: uppercase;
+  background: white;
+}
+.viewControls button[aria-pressed='true'] {
+  background: white;
+}
+.info {
+  padding: calc(var(--control) + 42px + env(safe-area-inset-top)) 4vw
+    calc(var(--control) + 42px + env(safe-area-inset-bottom));
+  align-self: center;
+}
+.info h2 {
+  margin: 0.32em 0;
+  font-size: clamp(56px, 7.45vw, 160px);
+  font-weight: 560;
+  letter-spacing: -0.063em;
+  word-spacing: 0.045em;
+  line-height: 0.94;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.info h3 {
+  font-size: clamp(15px, 1.1vw, 21px);
+  font-weight: 550;
+  margin-top: 1.5em;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+.info p {
+  font-size: clamp(18px, 1.68vw, 31px);
+  line-height: 1.29;
+  letter-spacing: -0.035em;
+  max-width: 38ch;
+}
+.info ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.info li {
+  font:
+    clamp(12px, 0.95vw, 16px) SpaceMono,
+    monospace;
+  background: var(--lime);
+  padding: 5px 8px;
+}
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2em;
+}
+.resources > a {
+  text-transform: uppercase;
+}
+.film {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 100%;
+  padding: calc(var(--control) + 40px) 4.5vw;
+  position: relative;
+  gap: 12px;
+}
+.film video {
+  width: min(1120px, 100%, 110dvh);
+  display: block;
+  aspect-ratio: 1120/700;
+}
+.film figcaption {
+  background: #fff;
+  padding: 6px 9px;
+  text-transform: uppercase;
+  font:
+    12px SpaceMono,
+    monospace;
+}
+@media (max-width: 485px), (min-width: 801px) and (max-width: 940px) {
+  .viewControls span {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .showcase {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .portrait {
+    padding: 58px 0 49px;
+  }
+  .art:has(.portrait) {
+    height: clamp(310px, 47dvh, 600px);
+  }
+  .portrait[data-close='true'] {
+    padding-top: 46px;
+  }
+  .book {
+    display: flex;
+    flex-direction: column;
+  }
+  .art {
+    flex-shrink: 0;
+    height: clamp(267px, 39dvh, 600px);
+  }
+  .art > img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .info {
+    padding: 26px 6vw 32px;
+    width: 100%;
+  }
+  .info :global(.links) a {
+    font-size: clamp(11px, 3vw, 14px);
+    padding: 0.85em 0.56em;
+  }
+  .info .resources {
+    margin-top: 1em;
+  }
+  .info h2 {
+    font-size: clamp(47px, 11vw, 82px);
+  }
+  .info h3 {
+    margin-top: 0.75em;
+  }
+  .info p {
+    font-size: 18px;
+  }
+  .viewControls {
+    bottom: 9px;
+  }
+  .viewControls span {
+    font-size: 10px;
+  }
+  .viewControls button,
+  .showcase header button,
+  .showcase nav button {
+    font-size: 12px;
+    padding: 0 0.82em;
+    height: 38px;
+  }
+  .showcase header button:last-child span {
+    margin: 0 -0.82em 0 12px;
+  }
+  .index span {
+    margin-left: auto;
+  }
+  .index em {
+    display: none;
+  }
+  .index button {
+    font-size: clamp(18px, 3vh, 24px);
+    min-height: 45px;
+  }
+  .dialog header {
+    margin-bottom: 12px;
+  }
+  .dialog header button {
+    font-size: 12px;
+    padding: 13px 11px;
+  }
+  .film {
+    padding: 80px 4vw;
+    min-height: 58dvh;
+  }
+}
+@media (max-height: 520px) and (min-width: 801px) {
+  .info h2 {
+    font-size: 55px;
+  }
+  .film video {
+    width: min(86vw, 100dvh);
+  }
+}
+.showcase header button:last-child,
+.showcase nav button {
+  height: 24px;
+  min-width: 107px;
+  padding: 0 5px;
+  justify-content: space-between;
+  font-size: 12.5px;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+.showcase header button:last-child span {
+  margin: 0 -5px 0 0;
+  padding: 0 5px;
+  min-width: 34px;
+}
+.showcase header .receipt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  grid-template-rows: 24px 24px;
+  gap: 4px;
+  background: white;
+  color: black;
+  width: min(218px, calc(100vw - 162px));
+  height: 62px;
+  padding: 5px;
+  font-size: 12.5px;
+  font-weight: 400;
+  text-align: left;
+}
+.receipt span {
+  background: black;
+  color: var(--lime);
+  line-height: 24px;
+  padding-left: 5px;
+}
+.receipt i {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, black 0 1px, white 1px 2px, black 2px 4px, white 4px 6px);
+}
+.receipt small,
+.receipt strong {
+  grid-row: 2;
+  grid-column: 1/3;
+}
+.receipt small {
+  font-size: 12px;
+  font-weight: 600;
+  justify-self: start;
+  max-width: 40%;
+  line-height: 1.06;
+}
+.receipt strong {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  justify-self: end;
+  max-width: 60%;
+  text-align: right;
+  line-height: 1;
+}
+.receipt:hover span {
+  background: var(--lime);
+  color: black;
+}
+.caseStudy .art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5/3;
+}
+.caseStudy .art > img {
+  position: absolute;
+  width: 100%;
+  height: 94%;
+  max-height: none;
+}
+.caseStudy .info {
+  max-width: 1120px;
+  margin: auto;
+  padding: clamp(32px, 5vw, 88px) 6vw;
+}
+.caseStudy .info h2 {
+  font-size: clamp(44px, 7.2vw, 120px);
+}
+.caseStudy .info p {
+  max-width: 48ch;
+}
+.leftRail,
+.rightRail {
+  font-size: 9.5px;
+  letter-spacing: -0.015em;
+  word-spacing: 1.7em;
+}
+@media (max-width: 450px) {
+  .showcase header .receipt {
+    grid-template-columns: minmax(0, 1fr) 28px;
+  }
+  .receipt small {
+    font-size: 9px;
+  }
+  .receipt strong {
+    font-size: 14px;
+  }
+  .caseStudy .art {
+    aspect-ratio: 0.717;
+  }
+  .caseStudy .art > img {
+    height: 84%;
+    bottom: 4%;
+  }
+}
+@media (max-width: 359px) {
+  .receipt small {
+    display: none;
+  }
+  .receipt strong {
+    justify-self: start;
+  }
+}
+.showcase[data-scrolled] header .receipt {
+  display: flex;
+  width: 107px;
+  height: 24px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+.showcase[data-scrolled] .receipt > * {
+  display: none;
+}
+.showcase[data-scrolled] .receipt::after {
+  content: 'All projects';
+}
+.caseStudy .film {
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+  margin-top: clamp(10px, 1.4vw, 20px);
+}
+.caseStudy video {
+  width: 100%;
+  max-height: 100dvh;
+  background: #000;
+}
+.caseStudy figcaption {
+  order: -1;
+  align-self: flex-start;
+  font-size: 11px;
+  pointer-events: none;
+}
+.caseStudy .info {
+  padding-bottom: 72px;
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .showcase header .receipt {
+    transform: scale(0.86);
+    transform-origin: top left;
+  }
+}
+.book .info h2 {
+  font-size: clamp(36px, 5.75vw, 115px);
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+.book .info {
+  min-width: 0;
+}
+.book .info p {
+  font-size: clamp(17px, 1.45vw, 27px);
+}
+.book .info .languages {
+  font-size: clamp(14px, 1.12vw, 19px);
+  letter-spacing: -0.014em;
+}
+.languages strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.records dl {
+  margin: 0;
+}
+.records dl div {
+  border-top: 1px solid #15151540;
+  padding: 0.7em 0;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.records dt {
+  font-weight: 650;
+}
+.records dd {
+  margin: 0.18em 0 0;
+  color: #444;
+}
+.book .art:not(:has(.portrait)) {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+.receipt strong {
+  font-size: clamp(12px, 1.08vw, 14px);
+  align-self: center;
+}
+.receipt small {
+  align-self: center;
+}
+@media (max-width: 800px) {
+  .showcase {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .book .info {
+    padding-bottom: 28px;
+  }
+  .book .info h2 {
+    font-size: clamp(34px, 10.5vw, 72px);
+  }
+  .book .art:not(:has(.portrait)) {
+    position: relative;
+    height: clamp(295px, 42dvh, 490px);
+  }
+  .receipt strong {
+    font-size: 12px;
+  }
+  .index button {
+    gap: 0.48em;
+    font-size: clamp(17px, 5.1vw, 24px);
+  }
+  .caseStudy .info h2 {
+    font-size: clamp(32px, 10vw, 64px);
+  }
+}
+@media (pointer: coarse) {
+  .showcase header button:last-child,
+  .showcase nav button {
+    height: 44px;
+    min-width: 110px;
+  }
+  .viewControls button {
+    min-height: 40px;
+  }
+}
+.index button i {
+  transition: transform 0.16s steps(3);
+}
+.index button:is(:hover, :focus-visible) i {
+  transform: translateX(3px) rotate(10deg);
+}
+.index button[data-seen='true'] span {
+  background: var(--lime);
+  color: #111;
+  padding: 0 4px;
+}

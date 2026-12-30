@@ -1,0 +1,10 @@
+[
+  ["allocator", "Allocator", "Orders", "#2349da", "#edffff"],
+  ["placement", "Smart Placement", "Placement", "#ff95ca", "#371637"],
+  ["retail", "Retail Analysis", "Retail", "#ff5221", "#260f08"],
+  ["cards", "Card Analytics", "Finance", "#dff2fa", "#141e25"],
+  ["internship", "Internship", "CinchIT", "#ffca16", "#231908"],
+  ["education", "Education", "Studies", "#a290ff", "#241843"],
+  ["skills", "Skills", "Toolkit", "#15151a", "#dbfa82"],
+  ["kirti", "Kirti", "About me", "#cbef54", "#111110"]
+]
