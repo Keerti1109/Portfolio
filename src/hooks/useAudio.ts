@@ -48,7 +48,7 @@ export function fx(name: Sound) {
   let voice = sounds.get(name)
   if (voice?.playing()) return
   if (!voice) {
-    voice = new Howl({ src: ['/sounds/' + name + '.wav'], volume: mix[name][0] })
+    voice = new Howl({ src: [import.meta.env.BASE_URL + 'sounds/' + name + '.wav'], volume: mix[name][0] })
     sounds.set(name, voice)
   }
   last.set(name, now)

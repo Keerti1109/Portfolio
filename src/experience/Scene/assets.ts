@@ -40,7 +40,7 @@ export async function loadAssets(onModel: (model: Group) => void) {
     t.anisotropy = 4
     return t
   }
-  const model = new GLTFLoader(manager).loadAsync('/models/kirti.glb').then((gltf) => {
+  const model = new GLTFLoader(manager).loadAsync(import.meta.env.BASE_URL + 'models/kirti.glb').then((gltf) => {
     // The two poses and three canvases share the same embedded texture.
     gltf.scene.traverse((part) => {
       if (!(part instanceof Mesh)) return
@@ -64,8 +64,8 @@ export async function loadAssets(onModel: (model: Group) => void) {
   })
   const [avatar, studio, prints] = await Promise.all([
     model,
-    image('/textures/studio.webp'),
-    Promise.all(projects.map((_, i) => image('/textures/' + i + '.webp'))),
+    image(import.meta.env.BASE_URL + 'textures/studio.webp'),
+    Promise.all(projects.map((_, i) => image(import.meta.env.BASE_URL + 'textures/' + i + '.webp'))),
   ])
   studio.mapping = EquirectangularReflectionMapping
   return { avatar, studio, prints }

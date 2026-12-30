@@ -9,5 +9,5 @@ export const personalInfo = {
   phone: '+91 9483067405',
   github: 'https://github.com/Keerti1109',
   linkedin: 'https://www.linkedin.com/in/kirti-shahapurkar-837346304',
-  resume: '/KirtiShahapurkar.pdf',
+  resume: import.meta.env.BASE_URL + 'KirtiShahapurkar.pdf',
 }

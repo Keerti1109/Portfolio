@@ -145,10 +145,10 @@ export const projects: Project[] = entries.map((entry, i) => {
     ...entry,
     shortTitle,
     color,
-    images: [i === ABOUT ? '/images/animate.png' : '/images/' + slug + '.webp'],
-    tile: i === ABOUT ? undefined : '/images/' + slug + '-tile.webp',
-    video: entry.demo ? '/videos/' + slug + '.webm' : undefined,
-    poster: entry.demo ? '/videos/' + slug + '.webp' : undefined,
+    images: [i === ABOUT ? import.meta.env.BASE_URL + 'images/animate.png' : import.meta.env.BASE_URL + 'images/' + slug + '.webp'],
+    tile: i === ABOUT ? undefined : import.meta.env.BASE_URL + 'images/' + slug + '-tile.webp',
+    video: entry.demo ? import.meta.env.BASE_URL + 'videos/' + slug + '.webm' : undefined,
+    poster: entry.demo ? import.meta.env.BASE_URL + 'videos/' + slug + '.webp' : undefined,
   }
 })
 export const numberOf = (i: number) => String(i + 1).padStart(2, '0')
